@@ -16,7 +16,7 @@ npx expo start
 
 ## Publier sur TestFlight
 
-Le workflow `.github/workflows/ios-testflight.yml` se lance à chaque tag `v*`. Il construit et envoie l'app sur un runner macOS de GitHub. Secrets à créer dans le dépôt :
+Le workflow `.github/workflows/ios-testflight.yml` se lance à chaque push sur la branche `release`. Il construit et envoie l'app sur un runner macOS de GitHub. Secrets à créer dans le dépôt :
 
 | Secret | Contenu |
 | --- | --- |

@@ -1,11 +1,11 @@
 name: Captures App Store
 
-# Se lance à chaque tag shots-* ou à la main. Les captures (iPhone 6,9 pouces)
+# Se lance à chaque push sur la branche run-shots, ou à la main. Les captures (iPhone 6,9 pouces)
 # sont poussées sur la branche « screenshots ».
 on:
   workflow_dispatch:
   push:
-    tags: ['shots-*']
+    branches: ['run-shots']
 
 permissions:
   contents: write

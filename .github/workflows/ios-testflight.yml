@@ -1,10 +1,10 @@
 name: iOS vers TestFlight
 
-# Se lance à chaque tag v* (ex. v1.0.0) ou à la main : Actions > iOS vers TestFlight > Run workflow.
+# Se lance à chaque push sur la branche release, ou à la main : Actions > iOS vers TestFlight > Run workflow.
 on:
   workflow_dispatch:
   push:
-    tags: ['v*']
+    branches: ['release']
 
 jobs:
   build:
