@@ -36,7 +36,7 @@ export const ETAPES: { court: string; titre: string; actions: string[] }[] = [
 
 export const ARGENT_DISPARU: [string, string][] = [
   ['Faites opposition tout de suite', ' : numéro au dos de la carte ou 0 892 705 705.'],
-  ['Contestez par écrit auprès de votre banque.', " Elle doit rembourser au plus tard à la fin du jour ouvrable suivant. Vous avez 13 mois pour contester un paiement fait en Europe."],
+  ['Contestez par écrit auprès de votre banque.', " Faites-le sans tarder : 13 mois au plus pour un paiement en Europe, 70 jours ailleurs. La banque doit rembourser au plus tard le jour ouvrable suivant, sauf si elle prouve une négligence grave de votre part."],
   ['Changez le mot de passe de la messagerie', ', puis celui de la banque. Déconnectez les autres sessions.'],
   ['Signalez', ' une fraude à la carte sur Perceval (service-public.fr) et faites-vous aider sur 17cyber.gouv.fr.'],
   ['Faux conseiller au téléphone', ' : Info Escroqueries, 0 805 805 817.'],
@@ -47,7 +47,7 @@ export const NUMEROS: [string, string, string][] = [
   ['15', 'Samu', '15'],
   ['17', 'Police, gendarmerie', '17'],
   ['18', 'Pompiers', '18'],
-  ['0 892 705 705', 'Opposition carte, 24 h/24 (0,35 €/min)', '0892705705'],
+  ['0 892 705 705', 'Opposition carte, 24 h/24 (0,35 €/min + prix de l\'appel)', '0892705705'],
   ['0 805 805 817', 'Info Escroqueries, appel gratuit', '0805805817'],
 ];
 
