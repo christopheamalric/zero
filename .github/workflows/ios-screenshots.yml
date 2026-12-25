@@ -54,12 +54,11 @@ jobs:
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
           xcrun simctl install "$UDID" build/Build/Products/Release-iphonesimulator/Zero.app
           mkdir -p shots
-          xcrun simctl launch "$UDID" fr.zero.blackout
-          sleep 8
           n=1
           for v in preparer crise fiche papier; do
-            xcrun simctl openurl "$UDID" "zero://$v"
-            sleep 4
+            xcrun simctl terminate "$UDID" fr.zero.blackout || true
+            xcrun simctl launch "$UDID" fr.zero.blackout -ZeroVue "$v"
+            sleep 8
             xcrun simctl io "$UDID" screenshot "shots/$n-$v.png"
             n=$((n+1))
           done

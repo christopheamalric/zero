@@ -2,7 +2,7 @@ import * as Notifications from 'expo-notifications';
 import * as Print from 'expo-print';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Linking, Platform, Pressable, Settings, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { A_EVITER, ARGENT_DISPARU, ETAPES, FICHE, GESTES, NUMEROS } from './src/content';
 import { calculLiquide, Etat, useEtat } from './src/store';
@@ -20,6 +20,11 @@ export default function App() {
       if (v && ['preparer', 'fiche', 'crise', 'papier'].includes(v)) setVue(v);
     };
     Linking.getInitialURL().then(ouvrir).catch(() => {});
+    // Captures : `simctl launch … -ZeroVue crise` passe la vue par NSUserDefaults, sans la boîte « Ouvrir dans Zero ? ».
+    if (Platform.OS === 'ios') {
+      const v = Settings.get('ZeroVue');
+      if (typeof v === 'string') ouvrir('zero://' + v);
+    }
     const sub = Linking.addEventListener('url', (e) => ouvrir(e.url));
     return () => sub.remove();
   }, []);
