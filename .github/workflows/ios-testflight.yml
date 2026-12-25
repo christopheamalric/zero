@@ -1,8 +1,10 @@
 name: iOS vers TestFlight
 
-# Lancement manuel uniquement : Actions > iOS vers TestFlight > Run workflow.
+# Se lance à chaque tag v* (ex. v1.0.0) ou à la main : Actions > iOS vers TestFlight > Run workflow.
 on:
   workflow_dispatch:
+  push:
+    tags: ['v*']
 
 jobs:
   build:
@@ -30,8 +32,8 @@ jobs:
 
       - name: Clé App Store Connect
         env:
-          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
-        run: echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/asc.p8"
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc.p8"
 
       - name: Archive signée
         run: |

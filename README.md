@@ -16,14 +16,14 @@ npx expo start
 
 ## Publier sur TestFlight
 
-Le workflow `.github/workflows/ios-testflight.yml` construit et envoie l'app sur un runner macOS de GitHub. Secrets à créer dans le dépôt :
+Le workflow `.github/workflows/ios-testflight.yml` se lance à chaque tag `v*`. Il construit et envoie l'app sur un runner macOS de GitHub. Secrets à créer dans le dépôt :
 
 | Secret | Contenu |
 | --- | --- |
 | `APPLE_TEAM_ID` | Identifiant d'équipe Apple (10 caractères) |
 | `ASC_KEY_ID` | ID de la clé API App Store Connect |
 | `ASC_ISSUER_ID` | Issuer ID des clés API |
-| `ASC_KEY_P8_BASE64` | Fichier `.p8` encodé en base64 (`base64 -i AuthKey_XXXX.p8 \| pbcopy`) |
+| `ASC_KEY_P8` | Contenu complet du fichier `AuthKey_XXXX.p8` (lignes BEGIN et END comprises) |
 
 L'app doit exister dans App Store Connect avec l'identifiant `fr.zero.blackout`.
 

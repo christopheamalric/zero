@@ -37,6 +37,7 @@
       "backgroundColor": "#ffffff",
       "resizeMode": "contain",
       "image": "./assets/icon.png"
-    }
+    },
+    "scheme": "zero"
   }
 }

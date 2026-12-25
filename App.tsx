@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import * as Print from 'expo-print';
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { A_EVITER, ARGENT_DISPARU, ETAPES, FICHE, GESTES, NUMEROS } from './src/content';
@@ -13,6 +13,16 @@ const ROUGE = '#d4231a';
 export default function App() {
   const [etat, setEtat] = useEtat();
   const [vue, setVue] = useState<Vue>('preparer');
+  // Liens zero://crise, zero://fiche… : ouvrent directement une vue (raccourcis, captures).
+  useEffect(() => {
+    const ouvrir = (url?: string | null) => {
+      const v = url?.replace(/^zero:\/\//, '').split(/[/?#]/)[0] as Vue;
+      if (v && ['preparer', 'fiche', 'crise', 'papier'].includes(v)) setVue(v);
+    };
+    Linking.getInitialURL().then(ouvrir).catch(() => {});
+    const sub = Linking.addEventListener('url', (e) => ouvrir(e.url));
+    return () => sub.remove();
+  }, []);
   const nuit = vue === 'crise';
   const c = nuit ? sombre : clair;
   const faits = GESTES.filter((_, i) => etat.gestes[i]).length;
